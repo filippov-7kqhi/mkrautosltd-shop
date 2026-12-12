@@ -1,0 +1,150 @@
+/* MKR AUTOS LTD - custom styles (plain CSS, loaded after Tailwind) */
+
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 4.5rem; }
+main:focus { outline: none; }
+
+/* Skip link */
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: #F5F6F8; color: #121418; font-weight: 600;
+  padding: .75rem 1rem; border-radius: .375rem;
+  transition: top .15s ease;
+}
+.skip-link:focus { top: 1rem; }
+
+/* Focus states */
+:focus-visible { outline: 3px solid #C42B37; outline-offset: 3px; border-radius: .25rem; }
+header :focus-visible, #top :focus-visible, #facts :focus-visible, footer :focus-visible { outline-color: #F5F6F8; }
+
+/* Navigation */
+.nav-link {
+  display: inline-block; padding: .5rem .75rem; border-radius: .375rem;
+  font-size: .9375rem; font-weight: 500; color: #E2E8F0;
+  transition: color .15s ease, background-color .15s ease;
+}
+.nav-link:hover { color: #FFFFFF; background-color: rgba(255,255,255,.08); }
+.mobile-link {
+  display: block; padding: .75rem 1rem; border-radius: .375rem;
+  font-weight: 500; color: #F5F6F8;
+}
+.mobile-link:hover { background-color: rgba(255,255,255,.08); }
+
+/* Hero */
+.hero-glow {
+  background:
+    radial-gradient(40rem 24rem at 85% 10%, rgba(230,57,70,.16), transparent 60%),
+    radial-gradient(36rem 26rem at 0% 100%, rgba(43,76,120,.45), transparent 60%);
+}
+.trace { stroke-dasharray: 600; stroke-dashoffset: 600; animation: trace-draw 2.4s ease-out .3s forwards; }
+@keyframes trace-draw { to { stroke-dashoffset: 0; } }
+
+/* Section headings */
+.eyebrow {
+  font-size: .875rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: #C42B37;
+}
+.eyebrow-dark { color: #F0626D; }
+.section-title {
+  margin-top: .5rem;
+  font-family: "Barlow Condensed", system-ui, sans-serif;
+  font-weight: 700; text-transform: uppercase; letter-spacing: .01em;
+  font-size: 2.25rem; line-height: 1.05; color: #1F3A5F;
+}
+.section-title.text-white { color: #FFFFFF; }
+@media (min-width: 768px) { .section-title { font-size: 3rem; } }
+
+/* Service cards */
+.service-card {
+  position: relative; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 1rem;
+  padding: 2rem; box-shadow: 0 1px 2px rgba(18,20,24,.04);
+  transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+}
+.service-card::before {
+  content: ""; position: absolute; left: 2rem; top: 0; width: 3rem; height: 4px;
+  background: #E63946; border-radius: 0 0 4px 4px;
+}
+.service-card:hover { box-shadow: 0 12px 28px rgba(18,20,24,.08); border-color: #CBD5E1; transform: translateY(-2px); }
+.service-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 3.5rem; height: 3.5rem; border-radius: .875rem;
+  background: #1F3A5F; color: #FFFFFF;
+}
+.service-icon svg { width: 1.75rem; height: 1.75rem; }
+.service-title {
+  margin-top: 1.25rem;
+  font-family: "Barlow Condensed", system-ui, sans-serif;
+  font-weight: 700; text-transform: uppercase; letter-spacing: .02em;
+  font-size: 1.75rem; line-height: 1.1; color: #121418;
+}
+.service-list { margin-top: 1.25rem; display: grid; gap: .5rem; color: #334155; }
+.service-list li { position: relative; padding-left: 1.25rem; }
+.service-list li::before {
+  content: ""; position: absolute; left: 0; top: .62em; width: .6rem; height: 3px;
+  background: #E63946; border-radius: 2px;
+}
+
+/* Key facts */
+.fact-card {
+  border: 1px solid rgba(255,255,255,.1); border-radius: 1rem; padding: 1.5rem;
+  background: linear-gradient(160deg, rgba(31,58,95,.55), rgba(18,20,24,.2));
+}
+.fact-label {
+  font-size: .8125rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #A9B0B8;
+}
+.fact-value {
+  margin-top: .5rem;
+  font-family: "Barlow Condensed", system-ui, sans-serif;
+  font-weight: 600; font-size: 1.625rem; line-height: 1.15; color: #FFFFFF;
+}
+
+/* Contact checklist */
+.check-item { position: relative; padding-left: 2rem; }
+.check-item::before {
+  content: ""; position: absolute; left: 0; top: .15em; width: 1.25rem; height: 1.25rem; border-radius: 9999px;
+  background: #1F3A5F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+
+/* Footer */
+.footer-link {
+  color: #CBD5E1; text-align: left; background: none; border: 0; padding: .125rem 0; cursor: pointer;
+  font: inherit; text-decoration: none;
+}
+.footer-link:hover { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Legal dialogs */
+.legal-dialog {
+  width: min(100% - 2rem, 44rem); max-height: 85vh; padding: 0; border: 0; border-radius: 1rem;
+  background: #FFFFFF; color: #121418; box-shadow: 0 25px 60px rgba(0,0,0,.35);
+}
+.legal-dialog[open] { display: flex; flex-direction: column; }
+.legal-dialog::backdrop { background: rgba(18,20,24,.72); }
+.legal-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1.25rem 1.5rem; border-bottom: 1px solid #E2E8F0;
+}
+.legal-body { overflow-y: auto; padding: 1.25rem 1.5rem 2rem; color: #334155; line-height: 1.65; }
+.legal-body h3 {
+  margin-top: 1.5rem; font-weight: 700; font-size: 1.0625rem; color: #1F3A5F;
+}
+.legal-body p { margin-top: .5rem; }
+.legal-body ul { margin-top: .5rem; padding-left: 1.25rem; list-style: disc; }
+.legal-body li { margin-top: .25rem; }
+.legal-body a { color: #1F3A5F; text-decoration: underline; text-underline-offset: 2px; }
+.dialog-close {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.75rem; height: 2.75rem; border-radius: .5rem; color: #1F3A5F; background: transparent; border: 0; cursor: pointer;
+}
+.dialog-close:hover { background: #F1F5F9; }
+body.dialog-open { overflow: hidden; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .trace { stroke-dashoffset: 0; animation: none; }
+  .service-card:hover { transform: none; }
+}
